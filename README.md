@@ -5,8 +5,8 @@ Tracks dice rolls for Pathfinder 1e and reports them per session and over the lo
 **Manifest URL:** `https://github.com/Hamilcarbarcas/pf1-roll-statistics/releases/latest/download/module.json`
 
 ## Requirements
-- Foundry VTT v13
-- PF1e system v11.11
+- Foundry VTT v14
+- PF1e system v12.0 or later
 
 ## Contents
 
@@ -21,6 +21,7 @@ Tracks dice rolls for Pathfinder 1e and reports them per session and over the lo
   - [Checks and Saves](#checks-and-saves)
   - [Sharing and visibility](#sharing-and-visibility)
 - [Settings](#settings)
+- [Upgrading from PF1 v11](#upgrading-from-pf1-v11)
 
 ## Overview
 
@@ -114,3 +115,25 @@ Dice Averages (Users) and Fortune are open to everyone. The GM decides about the
 ## Settings
 
 - **Day starts at (hour):** the hour a new day's session begins.
+
+## Upgrading from PF1 v11
+
+PF1 v12 renamed every skill (`per` is now `perception`, `kar` is now `knowledge.arcana`). Statistics recorded on
+v11 keep the old names until they are rewritten, so one skill would show as two rows. Rewrite each world's storage
+once, with the world stopped and a copy of the folder made first:
+
+```
+node tools/migrate-skill-ids.mjs Data/modules/pf1-roll-statistics/storage/<worldId> --dry
+node tools/migrate-skill-ids.mjs Data/modules/pf1-roll-statistics/storage/<worldId>
+```
+
+`--dry` only counts. Each day file is rewritten once and marked; running the script again changes nothing. Skills
+the script does not know are listed and left alone. To rename them too, give `--map <file.json>` with old and new
+ids (`{ "prf.prf1": "perform.sing" }`) in that same first run.
+
+Skills renamed on each character after PF1's own migration (astora-mod gives a Perform PF1 kept as `perform.prf1`
+its standard id, `perform.sing`) need that character's renames: give `--actors <file.json>`, the file
+`game.astoraMod.exportSkillRenames()` downloads, in the same first run. Each character's rolls then follow its own
+renames.
+
+Start the world under v13 once with a GM logged in before upgrading, so every roll still in chat is recorded first.

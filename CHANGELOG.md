@@ -9,6 +9,18 @@
 
 ## Unreleased
 
+### Changed
+- Requires Foundry VTT 14 and PF1 12.0 or later.
+- Skill rolls are stored under PF1 v12's skill ids. Day files are now format 2.
+
+### Fixed
+- Save rows read "Fortitude", not "[object Object]", on PF1 v12.
+- A skill of a deleted character is named from PF1's skill list instead of showing its id.
+
+### Upgrading
+- `tools/migrate-skill-ids.mjs` rewrites statistics recorded on PF1 v11 to the new skill ids, once per world. See the README.
+- Its `--actors <file.json>` applies per-character skill renames (astora-mod's `exportSkillRenames()` file) to that character's rolls.
+
 ### Added
 - Records every roll on the GM's client: dice, natural d20, total, roller and character, item and target defenses. Stored per day in the module's storage folder.
 - Rolls made on PF1 Roll Requests cards are recorded, including repicks and amended results.

@@ -59,10 +59,10 @@ const CATEGORY_KEYS = {
 function checkLabel(category, sub, actorId) {
   if (CATEGORY_KEYS[category]) return L(CATEGORY_KEYS[category]);
   const cfg = globalThis.pf1?.config ?? {};
-  if (category === "save") return cfg.savingThrows?.[sub] ?? sub;
+  if (category === "save") return cfg.savingThrows?.[sub]?.label ?? sub;
   if (category === "ability") return cfg.abilities?.[sub] ?? sub;
   if (category === "skill") {
-    return game.actors.get(actorId)?.getSkillInfo?.(sub)?.fullName ?? cfg.skills?.[sub] ?? sub;
+    return game.actors.get(actorId)?.getSkillInfo?.(sub)?.fullName ?? pf1.utils.packs.skills?.[sub]?.label ?? sub;
   }
   return sub ?? category;
 }
